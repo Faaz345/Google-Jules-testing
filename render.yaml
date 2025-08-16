@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: playsplit-server
+    env: node
+    plan: free # or your preferred plan
+    region: oregon # or your preferred region
+    buildCommand: "cd server && npm install"
+    startCommand: "cd server && node index.js"
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: NODE_VERSION
+        value: 18.17.0 # Specify a recent LTS version
+      - key: PORT
+        value: 3001
